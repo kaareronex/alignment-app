@@ -19,8 +19,7 @@ Roles:
   No login.
 
 Stack: Next.js 16 App Router (React 19, TypeScript), Tailwind CSS 4,
-Supabase (Postgres, RLS, Realtime Broadcast), `openai` SDK against an
-OpenAI-compatible endpoint, `zod` for structured output schemas, `jose` (JWT)
+Supabase (Postgres, RLS, Realtime Broadcast), `@anthropic-ai/sdk` (Anthropic Messages API), `zod` for structured output schemas, `jose` (JWT)
 and `bcryptjs` for the admin session.
 
 ## Data model
@@ -226,56 +225,63 @@ question; the following submit then trips the `max_questions` stop.
 
 ## The AI layer
 
-Two files talk to the model provider; nothing else imports an AI SDK.
+Only `lib/ai/` knows which provider is in use; nothing else imports an AI SDK.
 
-- `lib/ai/openai-client.ts` - shared client factory.
+- `lib/ai/config.ts` - provider and model selection from env (`AI_PROVIDER`,
+  `AI_INTERVIEW_MODEL`, `AI_SYNTHESIS_MODEL`). The two defaults here
+  (`claude-sonnet-5-5`, `claude-opus-5-5`) are the only model IDs in the code.
+- `lib/ai/anthropic-client.ts` - client factory (requires `ANTHROPIC_API_KEY`)
+  and `AiCallMeta` (latency, token usage including cache read/write tokens,
+  `anthropic-ratelimit-*` headers).
 - `lib/ai/interview-model.ts` - `getNextInterviewTurn(input)`.
 - `lib/ai/synthesis-model.ts` - `getSynthesis(input)`.
 
-Swapping provider means editing those files, not their callers. Both keep the
-same exported types and signatures.
+Swapping model is an env change. Swapping provider means editing these files,
+not their callers; the exported types and signatures are the contract. Both
+outputs carry an optional `meta` (observability only; callers ignore it).
 
-### Client and provider
+### Provider history
 
-Uses the `openai` SDK's **Responses API** (`client.responses.create`) against
-a configured OpenAI-compatible base URL (Azure APIM gateway). The gateway
-authenticates with an `api-key` header. The SDK constructor requires a truthy
-`apiKey` regardless of custom headers, so the key is passed both as `apiKey`
-(producing an ignored `Authorization: Bearer`) and as `api-key` in
-`defaultHeaders`. Models: `gpt-5.6-terra` for interviews (balanced
-speed/cost, `reasoning.effort: "low"`), `gpt-5.6-sol` for synthesis (flagship,
-`reasoning.effort: "high"`).
+Anthropic -> Azure APIM/OpenAI-compatible gateway (`c47ec4a`) -> Anthropic on
+the maintainer's own account (December 2026, because the gateway key expired).
+The last move was a port of the then-current behaviour (language selection,
+flexible themes, alignment levels, anonymised paraphrases, workshop plan with
+`shortTitle`), not a restore of the older backups, which had gone stale. The
+OpenAI path was deleted rather than kept half-configured; it is recoverable
+from git (`git show 560d916:lib/ai/openai-client.ts`).
 
 ### Structured output
 
-Both paths request a JSON schema built from a `zod` schema via
-`zodTextFormat`. Calls use `create()` rather than `parse()` so the
-**completion status can be checked before parsing**: any
-`response.status !== "completed"` (for example `incomplete_details.reason` of
-`max_output_tokens`) throws a descriptive error rather than an opaque JSON
-error. `max_output_tokens` counts reasoning tokens too, so the ceilings are
-generous (8192 interview, 32768 synthesis).
+Both paths use Anthropic structured outputs: `output_config.format` built from
+a `zod` schema with `zodOutputFormat`. Calls use `messages.create()` rather
+than `parse()` so `stop_reason` can be checked **before parsing**: any value
+other than `end_turn` (`max_tokens`, `refusal`, `model_context_window_exceeded`)
+throws a descriptive error instead of an opaque JSON error. `max_tokens` is
+4096 for the interview and 20000 for synthesis (the SDK refuses non-streamed
+requests above about 21k).
 
 Interview schema fields: `leadIn` (optional short acknowledgement),
 `nextQuestion` (required), `isClosingRemark`, `leaderWantsToStop`,
-`dimensionAddressed` (theme id or null). The interview path parses by hand
-and validates leniently where harmless: an unrecognised `dimensionAddressed`
-becomes `null` instead of failing the turn. It also **validates that
-`nextQuestion` really is a question** (contains a `?`, `？` or `؟`) unless
-`isClosingRemark`, and **retries the model call once** if not, then throws.
-Synthesis parses atomically with `format.$parseRaw`.
+`dimensionAddressed` (theme id or null). The schema cannot express "non-empty",
+so the server validates: `nextQuestion` must be non-empty and contain a `?`,
+`？` or `؟` unless `isClosingRemark`; if not, the model call is **retried once**
+(logged as `[ai] Interview model produced no usable question ... retrying
+once`), then the turn throws. An unrecognised `dimensionAddressed` becomes
+`null` instead of failing the turn. Synthesis parses atomically with
+`format.parse`.
 
 ### Prompt caching (interview)
 
-The system message is sent as two content parts: the stable part (role,
-language, strategy context, purpose, themes, conduct rules) carries
-`prompt_cache_breakpoint: {mode: "explicit"}`; the per-turn **pacing** part
-(question count, final-question flag, time remaining) follows uncached. The
-request sets `prompt_cache_options: {mode: "explicit", ttl: "30m"}` (a
-`gpt-5.6`-family feature). Cache usage appears in
-`response.usage.input_tokens_details` (`cache_write_tokens`, `cached_tokens`);
-caching is best-effort, so an occasional miss is normal. Synthesis does not
-use caching (one call per project).
+The `system` parameter is two text blocks. The stable block (role, language,
+strategy context, purpose, themes, conduct rules) carries
+`cache_control: {type: "ephemeral"}`; the per-turn **pacing** block (question
+count, final-question flag, time remaining) follows it, uncached. Cache usage is
+read from `usage.cache_creation_input_tokens` / `usage.cache_read_input_tokens`
+and logged on every turn as
+`[ai] interview turn model=... cache_read=... cache_write=...`. A prefix below
+the model's minimum cacheable length is silently not cached, so a short
+strategy context may show `cache_read=0` throughout. Synthesis does not use
+caching (one call per project).
 
 ### Language
 
@@ -285,17 +291,6 @@ prompt so the interviewer speaks it from the first question, still following
 the participant if they switch. Sessions with a null `language_code` fall
 back to detect-from-first-answer. Synthesis output is always English (UK),
 whatever language the interviews were in.
-
-### Retained Anthropic implementation
-
-`lib/ai/interview-model.anthropic.ts` and `lib/ai/synthesis-model.anthropic.ts`
-are the pre-migration implementations (Anthropic SDK, `messages.create` with
-`zodOutputFormat`, `cache_control: {type: "ephemeral"}` on the stable system
-block, `stop_reason` checks). They are **not imported anywhere**, are kept
-only for rollback, and need `ANTHROPIC_API_KEY`. To restore one, rename it
-over the active file; the exported types and signatures match. They still
-compile as part of the build, which is why `@anthropic-ai/sdk` remains a
-dependency.
 
 ## Synthesis
 
@@ -356,9 +351,8 @@ stored synthesis, not live from the project, hence the staleness warning.
 - **Capability URLs:** the participant link (project id) and consultant link
   are unguessable but not revocable per person; anyone with the link has the
   access. Participant identity is a name picked from a list, not verified.
-- **Dormant Anthropic files** still compile and keep an unused dependency.
-- **Prompt caching** options are OpenAI Responses API features specific to
-  the `gpt-5.6` family; another provider will need a different approach.
+- **Single AI provider.** `AI_PROVIDER` accepts only `anthropic`; the
+  caching and structured-output code is Anthropic-specific.
 - **Model output quality varies by language**; strongest in English and major
   European languages. Voice input depends on browser Web Speech API support.
 - Root `/` is still the create-next-app scaffold.

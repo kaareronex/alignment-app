@@ -6,7 +6,7 @@ answers are synthesised into themed findings, a cross-cutting list of
 priorities and a facilitator workshop plan.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS, Supabase
-(Postgres + RLS + Realtime) and an OpenAI-compatible model endpoint.
+(Postgres + RLS + Realtime) and the Anthropic API.
 
 ## Documentation
 

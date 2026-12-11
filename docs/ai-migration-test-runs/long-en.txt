@@ -1,0 +1,191 @@
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2462 in=93 out=146 cache_read=3010 cache_write=0
+
+--- Q1 (2467 ms, cache_read=3010 cache_write=0 in=93 out=146) dim=t-direction
+INTERVIEWER: Welcome, and thank you for making time for this. Your answers are confidential: only anonymised, role-tagged themes will be shared back with the team, never your name. To start in your own words, where do you see Nordvind heading over the next three years, and why does that direction make sense to you?
+PARTICIPANT: Thanks, I appreciate that. Honestly, the direction makes sense to me in outline. We've spent most of our history as a regional trucking outfit, competing on who can get a lorry to the right dock on time. The idea of becoming an integrated partner for mid-sized retailers, handling the warehouse, the transport and the stock visibility as one service, is a sensible place to go. Those customers don't have the in-house capacity of the big chains, and they want one phone number rather than three.
+
+Where I get more cautious is the sequencing. Contract warehousing is the part I'm genuinely enthusiastic about. We already know how to run a building, and retailers pay for that kind of stability. The digital tracking investment is a different story. I'm not against it, but I've watched systems promised as the engine of growth that ended up as dashboards nobody trusted because the data coming off the floor was inconsistent. Before we sell visibility to customers, we need our own depots recording things the same way.
+
+That's really my concern in one line: we're asking the acquired businesses to change at the same time as we're selling them a new story. Pricing is the clearest example. Last quarter a retailer in one region was quoted noticeably differently from a near-identical account handled two hours away, because the local manager still sets rates his own way. You can't be a single integrated partner with four pricing logics under one brand.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=1410 in=618 out=119 cache_read=3010 cache_write=0
+
+--- Q2 (1410 ms, cache_read=3010 cache_write=0 in=618 out=119) dim=t-priorities
+INTERVIEWER: That's a clear picture, and the pricing example makes the integration problem very concrete. If you had to name what should be done first, and what should be paused or stopped to make room for it, what would those be?
+PARTICIPANT: Honestly, first is a single rate card and one approval route for quotes across every region. Not a grand pricing engine, just one set of rules that every depot works from, with a named person who signs off exceptions. That's unglamorous, but it's the thing a retailer will notice first if they're paying different rates for similar volumes. Second is getting the depot data standardised: same definitions for dwell time, pick accuracy, damage claims, and the same way of logging a receipt, across all the sites we've acquired. If we can't agree what a "delivered" status means across three regions, the tracking dashboard will just repeat that confusion back to customers.
+
+What I'd pause is the rollout of the tracking platform to new customers until those two things are working in at least the core depots. I'd keep the pilot running where it's already live, because people are learning from it, but I wouldn't be selling it as a headline service yet. Contract warehousing I'd push ahead with, because it leans on skills we already have. The harder call is slowing a couple of new-logo pursuits so the team that's bidding for them isn't the same team fixing the pricing and data issues. That's a sales conversation nobody enjoys, but it's the honest trade-off.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2485 in=1061 out=160 cache_read=3010 cache_write=0
+
+--- Q3 (2486 ms, cache_read=3010 cache_write=0 in=1061 out=160) dim=t-ways
+INTERVIEWER: That's a very specific set of trade-offs, especially the point about slowing some new-logo pursuits. Thinking about how decisions actually get made today, who would need to agree to a single rate card and a pause on selling the tracking platform, and what usually gets in the way when you try to get that kind of cross-regional decision made?
+PARTICIPANT: Honestly, it would need the commercial director to own it, with the finance director signing off the rate card, and the group CEO backing it, because the regional MDs from the acquired businesses won't change their pricing unless someone above them says so. The digital programme has its own sponsor and budget, so pausing the customer rollout would mean the people who championed it have to accept it's not ready. That's the hardest conversation.
+
+What gets in the way is that every region still runs its own P&L and presents its own numbers at the monthly review. When we tried to agree a common damage-claims definition last year, one acquired business argued their old system was fine, another said they couldn't change without losing a key customer's reporting format, and the item was parked for three months. Nobody was being obstructive, but nobody had the authority to decide across the regions, and everyone was protecting a number they were measured on.
+
+So the pricing change needs a single named owner with real power to overrule a local manager on exceptions, not a committee where each region gets a vote. Without that, we'll keep agreeing things in principle and then quietly doing them differently in the depot. I'd rather we admit that now than discover it in a retailer's invoice.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=1704 in=1532 out=147 cache_read=3010 cache_write=0
+
+--- Q4 (1705 ms, cache_read=3010 cache_write=0 in=1532 out=147) dim=t-success
+INTERVIEWER: That example of the damage-claims definition being parked for three months shows clearly how a lack of cross-regional authority plays out. Looking a year ahead, if this strategy is genuinely working, what concrete signs would you expect to see, both inside the depots and from the retailers you serve?
+PARTICIPANT: Inside the depots, the first sign I'd look for is that a receipt means the same thing in every region. If I walk into an acquired site and ask what "delivered" means, I want the answer to match the one on the central dashboard without someone going to find the spreadsheet. Dwell time and damage claims should be logged the same way everywhere, and the monthly review should be comparing like with like rather than three regions explaining why their numbers can't be compared. I'd also expect exceptions to the rate card to be rare and written down, with one name against each approval. If a local manager is still quietly discounting, we haven't got there.
+
+From retailers, the sign that matters most is that they stop asking us why two similar accounts are priced differently. A customer who used to call three numbers should be calling one, and the people answering should know the answer. I'd want to see account managers renewing contracts on the new terms without a fight, and retailers who started with warehousing asking about transport or stock visibility on their own initiative, rather than us having to pitch it.
+
+The honest test is whether a retailer can see their own stock position and trust the figure without us checking it by hand first. That's when I'd say the tracking investment has earned its place.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4123 in=1995 out=389 cache_read=3010 cache_write=0
+
+--- Q5 (4125 ms, cache_read=3010 cache_write=0 in=1995 out=389) dim=t-priorities
+INTERVIEWER: The test of a retailer trusting their own stock figure without a manual check is a useful, concrete one. You've been clear about sequencing: pricing and data first, tracking sales later. Where do you expect other members of the leadership team to disagree with that order, and what do you think is behind it?
+PARTICIPANT: Honestly, I'd expect the digital programme sponsor to push back hardest. They've got a budget, a timeline and probably a board paper that says tracking is the growth engine, and asking them to hold back on selling it looks to them like we're stalling the one thing that differentiates us. Some of that is fair. Competitors are offering visibility, and mid-sized retailers do ask for it. If we wait too long, we might lose a deal to someone with a slicker portal, even if their data is just as shaky underneath.
+
+I'd also expect pushback from the sales side. Slowing new-logo pursuits is never popular, because a pipeline that stops moving is the first thing people feel in their targets. I think there's a real belief that we can sell the vision and fix the operations in parallel, and that the depots will catch up once there's customer pressure.
+
+Where I'd disagree is that customer pressure is exactly what's dangerous here. If we sell tracking before the depots record a delivery the same way, the first discrepancy a retailer finds will land on the account manager, not on the dashboard. I've seen that happen with a previous system, and recovering trust is much harder than building it properly first. So the disagreement is really about whether we treat the data as a feature to launch or a foundation to build. I'd rather be honest with the board about that now than explain a broken promise later.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3976 in=2513 out=376 cache_read=3010 cache_write=0
+
+--- Q6 (3978 ms, cache_read=3010 cache_write=0 in=2513 out=376) dim=t-priorities
+INTERVIEWER: That framing of data as a foundation to build rather than a feature to launch is a helpful way to put the disagreement. Is there a version of the sequencing where you'd accept selling tracking earlier, for example, only to certain customers or from certain depots, and what would you need to see before you'd be comfortable with that?
+PARTICIPANT: Yes, I think there is, and I'd be uncomfortable if we dismissed it out of hand. The version I could live with is a controlled early release: tracking sold only to a small number of customers, and only out of depots where the data is already being recorded the same way. Right now that probably means our original core site, where the pilot has been running longest and the team there has learned the definitions. I wouldn't open it up to the acquired depots until they've been through the same standardisation.
+
+For me to be comfortable, I'd want a few things in place first. One is a written definition set for delivered, dwell time, pick accuracy and damage claims that every site signs up to, not just agrees in a meeting. Two is a reconciliation check: someone picks a sample of stock positions each week and compares the dashboard against the physical count, and the error rate has to be low and falling for a sustained period, say two or three months. Three is that the customer is told plainly what the figure is and where it comes from, so that if there's a discrepancy it's treated as a process issue we'll fix together, not a promise we've broken.
+
+I'd also want the account manager to have a clear route to escalate a mismatch to the named data owner, rather than having to explain it alone on a call. If we can show that, I'd support a limited launch. What I wouldn't support is a sales push that sets the timetable for the depots.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4716 in=3033 out=422 cache_read=3010 cache_write=0
+
+--- Q7 (4716 ms, cache_read=3010 cache_write=0 in=3033 out=422) dim=t-priorities
+INTERVIEWER: That's a well-defined set of conditions, and it makes clear that your position is about sequencing rather than opposition to tracking. If there were one decision you'd want the leadership team to leave the two-hour workshop having made, what would it be?
+PARTICIPANT: Honestly, I'd want them to agree that there is one owner for the rate card, with authority to overrule a regional manager on exceptions, and that the rate card goes live across every depot by a fixed date. If they leave with that decided, most of the other things follow more easily. The data definitions can be signed off by the same person, and the tracking rollout question becomes much simpler to answer.
+
+I'd rather they didn't leave with a vague commitment to "align pricing" or a working group that reports back in six weeks. We've had those before. The damage-claims definition sat in a parked state for three months because nobody could decide across the regions, and that's exactly what I'm worried about repeating.
+
+The rollout pause is harder to get agreed in one session, so I wouldn't force it there. What I'd want on the table is a clear statement that tracking is sold only from the core depot to a limited set of customers until the reconciliation numbers hold for a sustained period. If the board hears that from the leadership team together, rather than from me as the sceptic in the room, it's much more likely to stick.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3816 in=3444 out=402 cache_read=3010 cache_write=0
+
+--- Q8 (3817 ms, cache_read=3010 cache_write=0 in=3444 out=402) dim=t-priorities
+INTERVIEWER: That's a clear ask, and I can see why you'd rather the board hear it from the team together than from one voice. Is there anything important about how Nordvind is approaching this strategy that we haven't touched on, and that you'd want to make sure comes out of these conversations before the workshop?
+PARTICIPANT: What I'd want on the record is that the people running the acquired depots are being asked to change without much say in how. Several of them have kept their customers loyal for years, often on pricing arrangements that were never written down centrally. When we talk about one rate card, they hear that their judgement is being overwritten. Last year a regional MD who has run his site for fifteen years told me that head office had never once visited his depot before deciding how it should work. He wasn't wrong to be annoyed, and he also knows things about his customers that the central team doesn't.
+
+So my worry is that we set the rules without bringing those managers into how they get applied. If they feel the strategy was done to them, they'll comply in the meetings and drift in the depots, which is the outcome I've been describing all along.
+
+I'd want the workshop to name that openly. The rate card owner should spend real time with each regional manager on the exceptions their customers rely on, and agree which ones are genuinely justified. That's slower, but it's the difference between a rule people follow and one they work around.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2172 in=3854 out=143 cache_read=3010 cache_write=0
+
+--- Q9 (2174 ms, cache_read=3010 cache_write=0 in=3854 out=143) dim=t-ways
+INTERVIEWER: That's a valuable point, and it adds a human dimension to the rate card question that's easy to overlook. When you picture the rate card owner sitting down with a regional MD like the one you described, what would make that conversation feel like genuine involvement to him rather than a formality?
+PARTICIPANT: Honestly, the thing that would make it feel real to him is that the conversation can change something. If the rate card owner arrives with a finished spreadsheet and says "here's what we're doing, tell me which of your customers are exceptions," he'll hear the same message he got from head office for fifteen years. What would land is the owner walking in with the list of current quotes, asking him to walk through each account, and being prepared to say "yes, that one stays" when he makes a good case.
+
+I'd also want him to see that his knowledge is being used, not just tolerated. Some of his loyal customers are probably on arrangements that were never written down, and if the owner writes them down with him, and he sees they're protected under the new rules, that's a very different experience from having them quietly removed. The test for me would be whether he leaves the room feeling he's helped shape the exceptions process rather than having it imposed.
+
+It also matters what happens afterwards. If he raises an exception and hears nothing for six weeks, he'll assume the whole thing was theatre. So I'd want a fixed turnaround on exception decisions and a clear reason given whenever one is declined. That's a small thing, but it's what separates involvement from a formality, in my experience.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2598 in=4322 out=159 cache_read=3010 cache_write=0
+
+--- Q10 (2599 ms, cache_read=3010 cache_write=0 in=4322 out=159) dim=t-direction
+INTERVIEWER: That's a practical picture of what real involvement looks like, especially the point about a fixed turnaround and reasons given when an exception is declined. If you think about the leadership team as a whole, where do you suspect people would describe the strategy quite differently from how you've described it today, whether on the direction itself or on how fast to move?
+PARTICIPANT: Honestly, I think the biggest difference would be on pace rather than direction. Most of the leadership team would describe the strategy as a three-year journey that's already well underway, with tracking and warehousing as the two engines and the integration work as something that happens alongside. Some of them would say the acquisitions are largely digested, and that what's left is a commercial problem of selling the new proposition. I'd disagree with that. Pricing still differs by region, and the damage-claims definition sat parked for three months, so the integration is far from finished.
+
+On direction, I doubt anyone would seriously argue against becoming an integrated partner for mid-sized retailers. The disagreement would be about what that means in practice. The digital programme people would probably see tracking as the thing that makes us distinctive, and warehousing as a good base. The sales people would see the whole proposition as something to take to market now, because retailers are asking for it. I'd see warehousing as the safest growth, and tracking as something that has to earn its place by proving the numbers.
+
+I'd also expect a few people to describe the regional managers as the problem, and I'd want us to be careful with that. Several of them have kept customers loyal for years on arrangements we never wrote down. If the leadership story becomes "the depots need to fall into line," we'll get compliance in the room and quiet workarounds outside it.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2255 in=4850 out=139 cache_read=3010 cache_write=0
+
+--- Q11 (2257 ms, cache_read=3010 cache_write=0 in=4850 out=139) dim=t-direction
+INTERVIEWER: That distinction between agreeing on direction but differing on whether integration is actually finished is a useful one. If a colleague on the leadership team said the acquisitions are largely digested, what is the one piece of evidence you would put in front of them to show they aren't?
+PARTICIPANT: Honestly, the one piece of evidence I'd bring is the damage-claims definition. It's concrete, it's recent, and it's easy for anyone to check. Last year we tried to agree a common definition for damage claims across the acquired sites, so that a claim raised in one region would be counted the same way in the monthly review as one raised in another. It went into a working discussion, one business argued their old system was fine, another said changing the format would lose a key customer's reporting, and it sat parked for three months. Nobody was being difficult. Nobody had the authority to decide across the regions.
+
+I'd put the monthly review pack in front of my colleague and ask them to read the damage line for each region. If the three numbers can't be compared without someone explaining the method, the integration isn't digested. It's still three businesses presenting their own numbers.
+
+I'd add the pricing point too, because it's the one a retailer would actually notice. Two similar accounts, two hours apart, quoted differently. That's not an admin inconvenience. It's the proposition we're trying to sell, and it doesn't hold yet.
+
+What I'd want them to take from it is that the acquisitions are finished on paper and on the org chart. The operating model underneath them is not finished yet.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=5163 in=5323 out=486 cache_read=3010 cache_write=0
+
+--- Q12 (5165 ms, cache_read=3010 cache_write=0 in=5323 out=486) dim=t-ways
+INTERVIEWER: Thank you, that's a clear and concrete example, and it ties together much of what you've shared today: the case for fixing pricing and data first, the need for one accountable owner, and the importance of bringing regional managers into the change. I really appreciate your time and candour. Your input will be shared only as anonymised, role-tagged themes ahead of the workshop.
+PARTICIPANT: Thank you, and I appreciate the chance to talk it through properly rather than in the corridor. Before we close, I'd just add one thing. I don't want my scepticism about tracking to be heard as scepticism about the people building it. The digital team has done real work, and the pilot at our core depot is teaching us things we needed to learn. My concern is purely about sequence: we'd be selling a promise before the depots can reliably keep it. If the workshop lands on one clear rate card owner with real authority, a fixed date for go-live, and a limited, honest tracking release from the core site, I'd feel we'd made genuine progress. And if it helps, I'm happy to walk the damage-claims and delivered-status definitions through with whoever picks this up, since that's where the work is least glamorous and most needed. Thanks again.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2267 in=5698 out=136 cache_read=3010 cache_write=0
+
+--- Q13 (2269 ms, cache_read=3010 cache_write=0 in=5698 out=136) dim=null
+INTERVIEWER: Thank you for adding that. I'll make sure your point is clear that your concern is about sequence, not about the people building the tracking platform, and your offer to help with the definitions is noted. I appreciate your time and candour, and I wish you a productive workshop.
+PARTICIPANT: Thank you, that's kind of you to say, and I appreciate you taking the time. I'd just ask that the note reflects one practical point: the definitions work is where I'd most like help. If someone from the digital team and someone from the acquired depots sat down together with one of our core site's receipt logs and walked through how each site records a delivered status, we'd find the gaps quickly. Last month our core depot marked a consignment delivered at the gate, while another site waited until the signed proof of delivery came back. Both were logically correct, but the dashboard showed them as the same thing, and nobody noticed until a retailer asked why their figures didn't match.
+
+Those are the small, unglamorous problems that decide whether tracking earns trust, so I'd like them to be named in the workshop notes too. And if it's useful, I'm happy to be the person who draws up the first draft of the definitions for the leadership team to sign off. Thanks again, and good luck with the session.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2715 in=6083 out=169 cache_read=3010 cache_write=0
+
+--- Q14 (2716 ms, cache_read=3010 cache_write=0 in=6083 out=169) dim=null
+INTERVIEWER: Thank you, that gate-versus-signed-proof example is exactly the kind of detail that shows why the definitions matter, and I'll make sure it is captured along with your offer to draft them. Thank you again for your time and candour; your input will be shared only as anonymised, role-tagged themes ahead of the workshop, and I wish you and the team a productive session.
+(model signalled stop)
+
+=== SUMMARY ===
+{
+ "lang": "English",
+ "model": "(default)",
+ "turns": 14,
+ "latencyMs": {
+  "n": 14,
+  "min": 1410,
+  "p50": 2598,
+  "p95": 5163,
+  "max": 5163,
+  "mean": 2990
+ },
+ "latencyMsAfterFirst": {
+  "n": 13,
+  "min": 1410,
+  "p50": 2598,
+  "p95": 5163,
+  "max": 5163,
+  "mean": 3031
+ },
+ "retriesFired": 0,
+ "garbledTurns": 0,
+ "missingQuestion": 2,
+ "themesTouched": 4,
+ "cacheReadByTurn": [
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010
+ ],
+ "cacheWriteByTurn": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inputByTurn": [
+  93,
+  618,
+  1061,
+  1532,
+  1995,
+  2513,
+  3033,
+  3444,
+  3854,
+  4322,
+  4850,
+  5323,
+  5698,
+  6083
+ ]
+}

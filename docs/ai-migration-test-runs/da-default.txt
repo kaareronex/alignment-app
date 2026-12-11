@@ -1,0 +1,96 @@
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2705 in=93 out=192 cache_read=0 cache_write=3018
+
+--- Q1 (2709 ms, cache_read=0 cache_write=3018 in=93 out=192) dim=t-direction
+INTERVIEWER: Hej og tak, fordi du vil tage dig tid til samtalen. Det, du fortæller, bliver kun delt anonymiseret og som overordnede temaer, så du er velkommen til at være åben. Hvis du skulle forklare med dine egne ord, hvor Nordvind Logistics skal hen over de næste tre år, og hvorfor, hvordan ville du så sige det?
+PARTICIPANT: Jeg tror, vi skal gå fra at være et firma, der kører lastbiler rundt i regionen, til at være en partner, som mellemstore detailkæder kan overlade hele deres forsyningskæde til. Det giver mening, fordi kunderne i stigende grad vil have ét ansvarligt led, og det er der, vi kan tjene penge og blive mindre sårbare over for prispresset på ren transport. Min forbehold er, at vi stadig har tre opkøbte virksomheder, der ikke rigtig er smeltet sammen endnu, og at flere regionale ledere stadig sætter deres egne priser, så kunden oplever os som flere forskellige firmaer.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2602 in=466 out=173 cache_read=3018 cache_write=0
+
+--- Q2 (2604 ms, cache_read=3018 cache_write=0 in=466 out=173) dim=t-priorities
+INTERVIEWER: Tak, det er et klart billede, og din bekymring om, at kunden oplever flere forskellige firmaer, er interessant. Hvis du skulle pege på det første, der bør gøres for at få kunden til at opleve ét Nordvind, og hvad der til gengæld bør stoppes eller vente, hvad ville det så være?
+PARTICIPANT: Det første, jeg ville gøre, er at få én prisbog og én prisgodkendelsesproces, så ingen regional leder kan give en kunde et tilbud, der ligger et helt andet sted end nabokontoret. Samtidig ville jeg sætte digital tracking på pause i det omfang, det kræver nye systemer ude i regionerne, indtil vi har fået de tre opkøb til at køre på samme grundlag, for jeg tror ikke, en flot sporingsplatform redder os, hvis den bare viser data fra fire forskellige systemer. Contract warehousing ville jeg derimod fortsætte med at prioritere, fordi det er der, kunderne faktisk binder sig til os over tid.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=5166 in=825 out=519 cache_read=3018 cache_write=0
+
+--- Q3 (5168 ms, cache_read=3018 cache_write=0 in=825 out=519) dim=t-ways
+INTERVIEWER: Det er en tydelig prioritering, og det er interessant, at du vil sætte digital tracking på pause, mens contract warehousing fortsætter. Hvordan bliver beslutninger om priser og kundetilbud reelt truffet i dag mellem regionerne og den centrale ledelse, og hvad er det, der gør, at I ikke allerede har én fælles prisbog?
+PARTICIPANT (DELIBERATELY VAGUE): Det er vel fint nok. Det kommer an på det, vi må se, hvordan det går.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3514 in=988 out=312 cache_read=3018 cache_write=0
+
+--- Q4 (3516 ms, cache_read=3018 cache_write=0 in=988 out=312) dim=t-ways
+INTERVIEWER: Jeg fornemmer, at spørgsmålet måske ramte lidt bredt, så lad mig prøve at gøre det mere konkret. Kan du tænke på en situation for nylig, hvor en regional leder gav et tilbud eller en pris, der afveg fra resten, og fortælle, hvad der så skete, og hvem der greb ind eller ikke gjorde?
+PARTICIPANT: Ja, for et halvt års tid siden tilbød en af vores regionale ledere fra et af de opkøbte selskaber en mellemstor detailkæde en pris på lagerhold, der lå klart under vores egen prisbog. Kunden tog tilbuddet, og det var først flere uger senere, at det kom frem i de centrale tal. Så vidt jeg ved, blev det mere et spørgsmål om at lukke hullet bagefter end at stoppe det på forhånd, og jeg er ikke sikker på, at nogen rigtig tog ansvaret.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3771 in=1313 out=319 cache_read=3018 cache_write=0
+
+--- Q5 (3772 ms, cache_read=3018 cache_write=0 in=1313 out=319) dim=t-success
+INTERVIEWER: Tak, det eksempel gør det meget tydeligt, hvor det glipper: man opdager det først bagefter, og ingen har ansvaret. Hvis vi spoler et år frem, og strategien virkelig virker, hvad ville du så konkret kunne se eller måle, som du ikke ser i dag?
+PARTICIPANT: Hvis det virkelig virker, ville jeg først og fremmest se, at prisen på en given type lagerydelse er den samme, uanset hvilket kontor kunden sidder ned med, og at vi kan vise det i tallene uden at skulle samle dem op fra fire systemer. Jeg ville også gerne se, at kontraktlagerkunderne bliver længere tid hos os, og at en større andel af omsætningen kommer fra aftaler, der går over flere år. Det ville være et tydeligt tegn på, at kunderne oplever os som ét firma.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4947 in=1613 out=470 cache_read=3018 cache_write=0
+
+--- Q6 (4947 ms, cache_read=3018 cache_write=0 in=1613 out=470) dim=t-priorities
+INTERVIEWER: Tak, det er konkrete tegn, og at prisen er den samme uanset kontor, hænger godt sammen med det eksempel, du gav tidligere. Hvis én prisbog er så oplagt, hvilken svær beslutning eller afvejning tror du, at ledelsen i dag undgår at tage, og som gør, at det ikke allerede er sket?
+PARTICIPANT: Jeg tror, det handler om, at de regionale ledere i de opkøbte selskaber har deres egne kunder og deres egen indtjening, og at ledelsen er bange for at miste nøglefolk eller nogle af de kunder, de har købt sig til, hvis man pludselig stiller krav om fælles priser. Det er nemmere at lade det køre, som det gør, end at tage den snak og risikere, at folk går, eller at omsætningen dykker i en periode. Jeg tror også, at man har været optaget af at integrere systemer og selskaber, så prisstyring er endt med at blive noget, der bare skal være på plads senere.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=8073 in=1956 out=807 cache_read=3018 cache_write=0
+
+--- Q7 (8074 ms, cache_read=3018 cache_write=0 in=1956 out=807) dim=t-ways
+INTERVIEWER: Tak, det er en åben forklaring. Du siger, at prisstyring er endt som noget, der skal på plads senere, og at ledelsen helst undgår den svære samtale. Hvordan fungerer samarbejdet mellem regionerne, de centrale funktioner og den øverste ledelse i praksis, når noget skal besluttes på tværs, og hvad er det, der oftest kommer i vejen?
+PARTICIPANT: Det fungerer nok bedst, når det er en konkret kunde, og dårligst, når det gælder noget generelt som prisstrukturer eller systemvalg. Regionerne har ofte en stærk fornemmelse af, hvad kunden vil have, mens de centrale funktioner kan have svært ved at få adgang til de rigtige tal i tide, og så ender beslutningerne med at blive truffet af den, der råber højest eller har nærmest relation til kunden. Det, der oftest kommer i vejen, er, at ingen rigtig har mandat til at sige nej til en regional leder, og at de tre opkøbte selskabers gamle måder at gøre tingene på stadig vejer tungt.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=5739 in=2336 out=540 cache_read=3018 cache_write=0
+
+--- Q8 (5740 ms, cache_read=3018 cache_write=0 in=2336 out=540) dim=t-ways
+INTERVIEWER: Det er en skarp iagttagelse, at ingen har mandat til at sige nej til en regional leder, og at det ender hos den, der råber højest. Hvis du selv skulle bestemme, hvem skulle så have det mandat, og hvad skulle der til, for at ledelsen reelt bakkede op om det, også når det bliver ubehageligt?
+
+=== SUMMARY ===
+{
+ "lang": "Danish",
+ "model": "(default)",
+ "turns": 8,
+ "latencyMs": {
+  "n": 8,
+  "min": 2602,
+  "p50": 4947,
+  "p95": 8073,
+  "max": 8073,
+  "mean": 4565
+ },
+ "latencyMsAfterFirst": {
+  "n": 7,
+  "min": 2602,
+  "p50": 4947,
+  "p95": 8073,
+  "max": 8073,
+  "mean": 4830
+ },
+ "retriesFired": 0,
+ "garbledTurns": 0,
+ "missingQuestion": 0,
+ "themesTouched": 4,
+ "cacheReadByTurn": [
+  0,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018
+ ],
+ "cacheWriteByTurn": [
+  3018,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inputByTurn": [
+  93,
+  466,
+  825,
+  988,
+  1313,
+  1613,
+  1956,
+  2336
+ ]
+}

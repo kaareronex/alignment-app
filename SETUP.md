@@ -9,8 +9,8 @@ Nothing here contains a secret value - you create each one yourself.
   current Node release). npm ships with it.
 - **Git**.
 - A **Supabase** account (free tier is enough to start).
-- Access to an **OpenAI-compatible model endpoint** and an API key for it
-  (see [AI provider](#ai-provider)).
+- An **Anthropic API key** (console.anthropic.com) for the interview and
+  synthesis models (see [AI provider](#ai-provider)).
 - A **Vercel** account, only if you are deploying.
 
 ## 2. Clone and install
@@ -20,10 +20,6 @@ git clone <repository-url> alignment-app
 cd alignment-app
 npm install
 ```
-
-`npm install` also installs `@anthropic-ai/sdk`. It is only used by two
-retained, unimported rollback files (`lib/ai/*.anthropic.ts`); see
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-ai-layer).
 
 ## 3. Environment variables
 
@@ -37,9 +33,11 @@ entirely, so never commit one). On Vercel, set the same names in
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key. Has **no direct table access** (RLS denies everything; only two RPC functions are callable) | Public | Same page -> Project API keys -> `anon` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key. **Bypasses RLS entirely** | **Server-only secret** | Same page -> Project API keys -> `service_role` |
 | `ADMIN_SESSION_SECRET` | Random secret that signs the `/admin` session cookie (HS256 JWT). Rotating it logs every admin out | **Server-only secret** | Generate your own: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` - use a different value per environment |
-| `OPENAI_API_KEY` | Key for the model endpoint configured in `lib/ai/openai-client.ts`. Sent as an `api-key` header | **Server-only secret** | From whoever operates the model endpoint |
+| `ANTHROPIC_API_KEY` | Anthropic API key used for all model calls | **Server-only secret** | Anthropic console -> API keys |
 | `NEXT_PUBLIC_APP_URL` | This deployment's own base URL, no trailing slash, e.g. `http://localhost:3000` locally or your production domain. Used to build the participant interview link and the consultant access link shown on `/admin/[projectId]` | Public | You choose it. Deliberately explicit rather than Vercel's `VERCEL_URL`, which is the per-deployment URL, not the stable domain people are sent |
-| `ANTHROPIC_API_KEY` | **Optional.** Only read by the dormant `*.anthropic.ts` rollback files. Not needed unless you restore them | Server-only secret | Anthropic console |
+| `AI_PROVIDER` | Optional. `anthropic` (default and the only supported value; anything else fails with a clear error) | Server-only | - |
+| `AI_INTERVIEW_MODEL` | Optional. Model for live interview turns. Default `claude-sonnet-5-5` | Server-only | Any Anthropic model ID that supports structured outputs, e.g. `claude-haiku-5-5` |
+| `AI_SYNTHESIS_MODEL` | Optional. Model for the once-per-project synthesis. Default `claude-opus-5-5` | Server-only | Same |
 
 Never prefix a secret with `NEXT_PUBLIC_`, and never import
 `lib/supabase/server.ts` from a client component (it carries `server-only`,
@@ -134,13 +132,17 @@ Web Speech API (Chromium-based browsers; support elsewhere varies) and
 
 ## AI provider
 
-All model calls go through two files, `lib/ai/interview-model.ts` and
-`lib/ai/synthesis-model.ts`, using the shared client in
-`lib/ai/openai-client.ts`. That client is hardcoded to a specific
-OpenAI-compatible base URL and authenticates with an `api-key` header rather
-than the default `Authorization: Bearer`. To use a different provider you
-change `BASE_URL` and the auth header in `openai-client.ts` and the model
-names (`MODEL` constants) in the two model files; callers do not change. Note
-that prompt caching in the interview path uses OpenAI Responses API options
-(`prompt_cache_options`) that other providers may not support - see
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-ai-layer).
+All model calls go through `lib/ai/interview-model.ts` and
+`lib/ai/synthesis-model.ts`, using the Anthropic SDK. Which provider and which
+models are used is decided in one place, `lib/ai/config.ts`, from the
+environment variables above; callers never name a model. To change model, set
+`AI_INTERVIEW_MODEL` / `AI_SYNTHESIS_MODEL` (on Vercel: change the variable and
+redeploy). Prompt caching uses Anthropic's `cache_control`; see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-ai-layer). An OpenAI-compatible
+path existed earlier and was removed rather than left half-configured; it
+remains in git history (`git show 560d916:lib/ai/openai-client.ts`).
+
+`scripts/ai-tests/` holds manual test scripts (interview runs, concurrency,
+lobby broadcast, synthesis seeding and checks). They write only to rows whose
+project name starts with `ZZ-TEST` and are run with
+`node --env-file=.env.local --import ./scripts/ai-tests/register.mjs scripts/ai-tests/<script>.ts`.

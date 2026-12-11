@@ -1,0 +1,96 @@
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2295 in=93 out=193 cache_read=0 cache_write=3018
+
+--- Q1 (2300 ms, cache_read=0 cache_write=3018 in=93 out=193) dim=t-direction
+INTERVIEWER: Tak fordi du vil tage dig tid til at deltage i dette interview. Der er ingen rigtige eller forkerte svar, og det er din egen oplevelse, vi er interesseret i. Kan du fortælle mig lidt om, hvordan du ser den retning, Nordvind Logistics bevæger sig i de næste tre år, og hvad der efter din mening driver den udvikling?
+PARTICIPANT: Jeg tror, retningen er fornuftig på papiret: vi vil gerne være mere end et lastbilfirma, og kontraktlager til mellemstore detailkæder er et sted, hvor vi faktisk kan vinde penge over tid. Men jeg er mere skeptisk over for den digitale sporing, som mange taler om som motoren. Vi har brugt en del penge på systemer, og jeg ser endnu ikke, at de har gjort vores chauffører eller lagermedarbejdere mere effektive. Det, der reelt driver udviklingen for mig, er at vi får integreret de firmaer, vi har købt, og får styr på prisfastsættelsen i regionerne, for lige nu prissætter flere af os stadig efter eget hoved.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2282 in=492 out=166 cache_read=3018 cache_write=0
+
+--- Q2 (2284 ms, cache_read=3018 cache_write=0 in=492 out=166) dim=t-success
+INTERVIEWER: Det er en nyttig skelnen mellem det, der står på papiret, og det, du faktisk ser i driften. Når du siger, at de digitale systemer ikke endnu har gjort chauffører og lagermedarbejdere mere effektive, hvad ville du egentlig have set for at kunne sige, at de virker?
+PARTICIPANT: Det ville være en konkret ting, som jeg kan mærke i hverdagen. For eksempel at chaufføren ikke længere ringer tre gange til disponenten for at finde ud af, hvor en palle skal af, eller at vi kan se på en tirsdag, at tomkørslen er faldet fra de tal, vi havde før. Lige nu er det mest systemet, der producerer rapporter, som ingen i regionen rigtig bruger til at træffe beslutninger på.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2569 in=765 out=205 cache_read=3018 cache_write=0
+
+--- Q3 (2571 ms, cache_read=3018 cache_write=0 in=765 out=205) dim=t-ways
+INTERVIEWER: Det er et meget konkret billede, og det med rapporterne, som ingen bruger, siger noget om, hvor skillelinjen går mellem systemet og driften. Når prissætningen i regionerne i dag foregår efter eget hoved, hvem er det så egentlig, der afgør, hvad en konkret transport eller kontrakt koster, og hvordan bliver der i dag sat grænser eller koordineret mellem jer?
+PARTICIPANT (DELIBERATELY VAGUE): Det er vel fint nok. Det kommer an på det, vi må se, hvordan det går.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2311 in=945 out=142 cache_read=3018 cache_write=0
+
+--- Q4 (2312 ms, cache_read=3018 cache_write=0 in=945 out=142) dim=t-success
+INTERVIEWER: Det lyder, som om du har en vis forbehold over for, hvordan det udvikler sig. Hvad er det, du helst ser ske i løbet af det næste års tid, så du kan sige, at prissætningen og integrationen er på rette spor?
+PARTICIPANT: Det, jeg helst vil se, er at vi får én fælles prisliste og en klar regel for, hvem i regionen der må give rabat ud over den, så to kunder i samme område ikke får vidt forskellige tilbud på samme strækning. Jeg vil også gerne have, at de firmaer, vi har købt, bruger samme systemer og samme måde at lukke en ordre på, så vi ikke skal bruge en halv time på at finde ud af, hvem der har ansvaret for en sag. Hvis vi kan se det i løbet af et år, så vil jeg sige, at vi er på rette spor. Hvis det stadig er op til hver enkelt regionschef, så er det ikke gået, uanset hvad der står i strategipapiret.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2120 in=1284 out=221 cache_read=3018 cache_write=0
+
+--- Q5 (2122 ms, cache_read=3018 cache_write=0 in=1284 out=221) dim=t-ways
+INTERVIEWER: Det er en tydelig måde at måle det på: en fælles prisliste og klare rabatregler, og ens systemer og ordregang på tværs af de købte firmaer. Hvad tror du, der i dag er den største grund til, at regionerne stadig prissætter efter eget hoved - er det mmest et spørgsmål om vilje, om at man har forskellige kunder og markeder, eller om systemerne og strukturen simpelthen ikke understøtter en fælles løsning?
+PARTICIPANT: Jeg tror, det er en blanding, men hvis jeg skal pege på noget, så er det nok mmest struktur og historik. De firmaer, vi har købt, havde hver deres prisark, deres egne kunder og deres egne aftaler, og de ark ligger stadig og lever deres eget liv i regionerne. Der er ingen, der reelt har fået lov til at sige: nu laver vi én prisbog, og så har vi taget den ned på et bord. Når det så ikke står i systemet, hvem må give hvad, bliver rabat i praksis noget, man aftaler over telefonen, og det er svært at ændre, uden at nogen føler, de mister kunder.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1845 in=1677 out=185 cache_read=3018 cache_write=0
+
+--- Q6 (1846 ms, cache_read=3018 cache_write=0 in=1677 out=185) dim=t-priorities
+INTERVIEWER: Det er en vigtig pointe, at rabatter i praksis bliver aftalt over telefonen, og at ingen har fået mandatet til at samle prisbøgerne. Hvis du forestiller dig, at prisbogen faktisk blev samlet, hvem i ledelsen tror du, ville have mest at miste, og hvem ville have mest at vinde på det?
+PARTICIPANT: Jeg tror, de regionale chefer, der i dag har de tætteste relationer til kunderne og selv bestemmer rabatterne, ville have mest at miste, fordi de mister en del af den frihed, de har haft. Den, der mest sandsynligt ville vinde, er nok økonomi- og kontraktsiden samt de ledere, der skal stå med ansvaret for at de nye kontraktlagerkunder faktisk bliver lønsomme. Men jeg vil ikke påstå, at jeg ved, hvad der sker i ledelseslokalet, for den snak har jeg ikke været en del af.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2120 in=2013 out=164 cache_read=3018 cache_write=0
+
+--- Q7 (2121 ms, cache_read=3018 cache_write=0 in=2013 out=164) dim=t-priorities
+INTERVIEWER: Det er en ærlig afgrænsning, og den giver mening, når du ikke selv har siddet med ved de beslutninger. Hvis I skal nå en fælles prisbog og ens ordregang inden for et år, hvad ville du selv være villig til at give slip på i din egen region for at det lykkes?
+PARTICIPANT: Det er et godt spørgsmål, og jeg må indrømme, at det er der, det gør ondt. Det jeg ville være villig til at give slip på, er min egen ret til at aftale rabatter over telefonen med de kunder, jeg har kendt i årevis, for det er den frihed, der i dag gør, at mine tal ser ud, som de gør. Samtidig ville jeg have brug for, at reglerne gælder ens for alle regioner, også for dem, der er vokset ud af de købte firmaer, så det ikke kun er mig, der skal stramme op.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2144 in=2312 out=195 cache_read=3018 cache_write=0
+
+--- Q8 (2146 ms, cache_read=3018 cache_write=0 in=2312 out=195) dim=t-priorities
+INTERVIEWER: Det er en ærlig pointe, og at du peger på både din egen frihed og behovet for ensartede regler for alle regioner, siger noget vigtigt om, hvad der skal til. Hvis reglerne skulle gælde ens for alle, hvordan ville du så forklare dine egne kunder, at prisen ændrer sig, uden at de oplever det som et tilbageskridt i relationen?
+
+=== SUMMARY ===
+{
+ "lang": "Danish",
+ "model": "claude-haiku-5-5",
+ "turns": 8,
+ "latencyMs": {
+  "n": 8,
+  "min": 1845,
+  "p50": 2282,
+  "p95": 2569,
+  "max": 2569,
+  "mean": 2211
+ },
+ "latencyMsAfterFirst": {
+  "n": 7,
+  "min": 1845,
+  "p50": 2144,
+  "p95": 2569,
+  "max": 2569,
+  "mean": 2199
+ },
+ "retriesFired": 0,
+ "garbledTurns": 0,
+ "missingQuestion": 0,
+ "themesTouched": 4,
+ "cacheReadByTurn": [
+  0,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018,
+  3018
+ ],
+ "cacheWriteByTurn": [
+  3018,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inputByTurn": [
+  93,
+  492,
+  765,
+  945,
+  1284,
+  1677,
+  2013,
+  2312
+ ]
+}

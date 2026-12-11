@@ -1,0 +1,96 @@
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2106 in=93 out=132 cache_read=0 cache_write=3010
+
+--- Q1 (2110 ms, cache_read=0 cache_write=3010 in=93 out=132) dim=t-direction
+INTERVIEWER: Thank you for making time for this today. The aim is to understand how you see the direction of the business, so there are no right or wrong answers. To start, how would you describe where Nordvind Logistics is heading over the next three years, in your own words?
+PARTICIPANT: We're trying to turn ourselves from a regional trucking outfit into something closer to a supply-chain partner for mid-sized retailers, and on paper that's a sensible move. Contract warehousing is where I see real growth, because customers want someone to hold their stock and manage it reliably, and we already know how to do that well. The digital tracking push is the part I'm more cautious about, since it's expensive and we haven't yet got our three acquired businesses running on the same basic processes, never mind a shared system.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1816 in=332 out=154 cache_read=3010 cache_write=0
+
+--- Q2 (1817 ms, cache_read=3010 cache_write=0 in=332 out=154) dim=t-direction
+INTERVIEWER: That's a useful distinction: you see contract warehousing as a natural strength, but you're more cautious about the digital side while the acquisitions still run differently. When you say the acquired businesses don't yet run on the same basic processes, what would have to be true before digital tracking made sense to invest in across the group?
+PARTICIPANT: Honestly, I think we'd need the basics agreed before we bolt anything onto them. Right now the same job can be priced, booked and confirmed three different ways depending on which region you're in, and a regional manager can still set their own rates. A tracking system just makes that inconsistency visible faster, so I'd want one pricing logic and one way of recording a movement across all the sites first. Once those are common, the tracking investment becomes much easier to justify.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1331 in=571 out=124 cache_read=3010 cache_write=0
+
+--- Q3 (1333 ms, cache_read=3010 cache_write=0 in=571 out=124) dim=t-ways
+INTERVIEWER: That's a clear sequence: standardise pricing and movement recording first, then let tracking build on it. Who do you think should own that common pricing logic across the regions, and what's stopping that from happening today?
+PARTICIPANT (DELIBERATELY VAGUE): I guess it's fine. It depends, really, we'll see how it goes.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1694 in=660 out=108 cache_read=3010 cache_write=0
+
+--- Q4 (1695 ms, cache_read=3010 cache_write=0 in=660 out=108) dim=t-ways
+INTERVIEWER: That sounds like it's not a settled question for you yet. What would make the ownership question clearer for you, given that regional managers can still set their own rates today?
+PARTICIPANT: Honestly, I was being a bit vague there because I don't think anyone has really decided it. Central pricing sounds sensible, but whoever owns it needs the authority to say no to a regional manager, and right now nobody has made that clear, least of all to the people who've been setting their own rates for years. I'd want to see the rules written down, with one person accountable for them, before I'd feel confident it wouldn't just become another layer that everyone works around.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1637 in=849 out=122 cache_read=3010 cache_write=0
+
+--- Q5 (1638 ms, cache_read=3010 cache_write=0 in=849 out=122) dim=t-ways
+INTERVIEWER: That's a candid and useful point: the authority question matters as much as the structure itself. When a regional manager has pushed back on a central rule in the past, what usually happened, and who ended up deciding?
+PARTICIPANT: Honestly, it usually ended with a phone call between the regional manager and whoever was running operations at head office, and the outcome depended more on who had the better relationship than on any rule. I've seen exceptions quietly granted for a big customer and never revisited, and I've also seen a central rule dropped because nobody wanted the argument. That's exactly why I don't think we can rely on goodwill to hold a common pricing logic together.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=2395 in=1047 out=175 cache_read=3010 cache_write=0
+
+--- Q6 (2396 ms, cache_read=3010 cache_write=0 in=1047 out=175) dim=t-ways
+INTERVIEWER: That's a telling pattern: outcomes hinging on relationships rather than rules, with exceptions that quietly stick. It makes the case for written rules and clear accountability quite strong. If the common pricing logic were in place and a regional manager wanted a genuine exception for a major customer, what would a fair route for that request look like, and who should be the one to approve it?
+PARTICIPANT: I'd want the request written down with the customer's volume, the margin impact and the reason the standard rate doesn't fit, and then reviewed by someone outside that region so it isn't just a favour between two people who know each other. Approval should sit with one named person in group commercial, with a deadline for the answer and a log so every exception gets revisited at renewal. If it's a genuine exception, fine, but it should be visible and it should expire rather than quietly becoming the new price.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1533 in=1310 out=144 cache_read=3010 cache_write=0
+
+--- Q7 (1533 ms, cache_read=3010 cache_write=0 in=1310 out=144) dim=t-priorities
+INTERVIEWER: That's a well-structured route, with visible exceptions that expire rather than quietly becoming the norm. Looking at the wider picture, where do you think the leadership team would disagree most about what to prioritise over the next year, and where do you think you'd land yourself?
+PARTICIPANT: I'd guess the sharpest disagreement is between the people who want to sell the digital tracking story to customers now and those who think we're trying to sell something we can't yet deliver consistently across three acquired businesses. Some of the commercial people will see contract warehousing and tracking as one package, and they'll want to push both at once to win mid-sized retailers before someone else does. Where I'd land is on the side of getting the pricing and movement basics agreed first, even if that means the tracking pitch arrives a bit later than some would like. I'm happy to back the warehousing growth, but I'd rather we didn't promise customers visibility we can't reliably stand behind.
+[ai] interview turn model=claude-haiku-5-5 latencyMs=1677 in=1604 out=143 cache_read=3010 cache_write=0
+
+--- Q8 (1677 ms, cache_read=3010 cache_write=0 in=1604 out=143) dim=t-priorities
+INTERVIEWER: That's a clear view: back the warehousing growth, but don't promise visibility you can't reliably deliver yet. If the leadership team did agree to sequence things that way, what would you expect to see stop or slow down in the next year, and who do you think would feel that most?
+
+=== SUMMARY ===
+{
+ "lang": "English",
+ "model": "claude-haiku-5-5",
+ "turns": 8,
+ "latencyMs": {
+  "n": 8,
+  "min": 1331,
+  "p50": 1694,
+  "p95": 2395,
+  "max": 2395,
+  "mean": 1774
+ },
+ "latencyMsAfterFirst": {
+  "n": 7,
+  "min": 1331,
+  "p50": 1677,
+  "p95": 2395,
+  "max": 2395,
+  "mean": 1726
+ },
+ "retriesFired": 0,
+ "garbledTurns": 0,
+ "missingQuestion": 0,
+ "themesTouched": 3,
+ "cacheReadByTurn": [
+  0,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010
+ ],
+ "cacheWriteByTurn": [
+  3010,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inputByTurn": [
+  93,
+  332,
+  571,
+  660,
+  849,
+  1047,
+  1310,
+  1604
+ ]
+}

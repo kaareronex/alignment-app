@@ -1,0 +1,74 @@
+{
+ "sessionCount": 5,
+ "uniqueRolesAbsentFromOutput": {
+  "Chief Zebra Officer": true
+ },
+ "participantNamesAbsent": false,
+ "sharedRolesNamedOk": "n/a (roles are not rendered by the synthesis shape except via narrative text)",
+ "alignmentLevels": [
+  {
+   "theme": "Direction",
+   "level": "partial"
+  },
+  {
+   "theme": "Priorities",
+   "level": "divided"
+  },
+  {
+   "theme": "Ways of working",
+   "level": "partial"
+  },
+  {
+   "theme": "Success",
+   "level": "partial"
+  }
+ ],
+ "verbatimRunsOf7WordsFound": [
+  "Direction/keyPoint: \"a warehousing business that also moves freight\"",
+  "Direction/narrative: \"want one partner for transport warehousing and\"",
+  "Direction/Participant 2: \"their inventory problem without needing to know\"",
+  "Ways of working/narrative: \"managers are rewarded for regional volume and\"",
+  "Success/Participant 5: \"new warehousing business from existing accounts and\""
+ ],
+ "distinctivePhraseLeaked": false,
+ "workshopMinutes": {
+  "totalMinutes": 120,
+  "opening": 10,
+  "closing": 14,
+  "agenda": [
+   28,
+   17,
+   17,
+   17,
+   17
+  ],
+  "sum": 120,
+  "sumMatches": true
+ },
+ "agendaItemsMatchPriorities": true,
+ "shortTitles": [
+  "Who owns pricing",
+  "Tracking or warehousing first",
+  "Incentives before systems",
+  "Decisions that stick",
+  "One year-one scorecard"
+ ],
+ "outputLooksEnglish": true
+}
+
+--- narrative sample ---
+[Direction] partial: Everyone backs the move to an integrated supply-chain partner, but the team holds two different pictures of what kind of business that makes Nordvind: a tracking-led integrator, or a warehousing business that also moves freight.
+   Support for the destination is unanimous: all five participants accept that mid-sized retailers want one partner for transport, warehousing and visibility. Beneath that, the emphasis splits. Participant 1 and Participant 3 treat real-time visibility as the foundation. Participant 4 argues openly that the real commitment is to warehousing, with tracking secondary, and wants the plan to say so. Participant 5 shares the warehousing emphasis and adds a sharper objection: the direction is being designed at head office and handed down rather than built from the regions. Participant 2 frames the goal as a seamless customer experience across the acquired businesses. The team has not confronted the fact that the official strategy names two co-equal growth engines while its own leaders privately rank them differently.
+[Priorities] divided: The team is split down the middle on whether tracking or contract warehousing gets funded first, and the pricing-autonomy trade-off is acknowledged by most participants but still unresolved.
+   On investment sequencing there is a genuine split. Participant 1 and Participant 3 want tracking first and fast. Participant 4 and Participant 5 want warehousing first: Participant 4 says customers do not yet pay for better dashboards, and Participant 5 says most customers in that region still work by phone and email. Participant 2 proposes a third sequence: incentives first, then process, with software last. On pricing, four participants want a single price book. Participant 5 rejects this outright for their own region, arguing that local rate knowledge protects the contracts that pay for the business. Notably, the two Regional Managers take opposite positions on giving up pricing control. The trade-off leadership is avoiding is explicit in Participant 2's account: how hard to push standardisation against the risk of losing experienced managers in the acquired businesses. No one says who will make that call.
+[Ways of working] partial: Central decisions, especially on price, do not hold in the regions, and the team disagrees on whether the fix is tighter enforcement, changed incentives, or more regional voice in the decisions.
+   There is broad agreement that decision-making is not working. Participant 4 describes questions bouncing between site, region and head office until the customer has moved on. Participant 1 says the weekly leadership call is the right rhythm, but its pricing decisions get reopened regionally afterwards. Participant 2 argues the root cause is incentives: managers are rewarded for regional volume and margin, so new tools get used the old way. Participant 1 partly agrees and proposes a formal reopening route plus bonuses tied to shared service metrics. Participant 5 offers the counter-view from the regions: head office does not understand local customers, and the group model was built for customers that region does not have. That perspective helps explain why decisions get reopened, and nobody else engages with it directly. The team is also avoiding two other issues: that strategy ownership is concentrated in one person, and that the acquired sites still run different systems.
+[Success] partial: There is a usable common core for measuring success (multi-year warehousing contracts, held margins, one price book used without workarounds), but the team weights system metrics against customer-retention metrics differently.
+   Several measures recur across participants: signed multi-year warehousing contracts, margins holding, one pricing process applied everywhere, and a single, quick answer for customers. Three participants independently warn against success being measured as new dashboards or systems installed. Participant 1 and Participant 3 lean towards operational and visibility metrics: real-time shipment status, consistent on-time measurement, and a one-stop quote. Participant 4 adds decision speed and pricing compliance. Participant 5 defines success almost entirely through the customer, including retention of best accounts, growth with existing customers and advocacy, and says rising numbers would not count if key customers leave. No one has proposed a shared scorecard, and Participant 5's retention test sits in tension with others' price-book compliance test.
+
+--- paraphrase sample ---
+Participant 3: Fully supports the shift and believes customers will go elsewhere if the company does not offer an integrated service soon.
+Participant 5: Supports the direction but feels it is being designed centrally and imposed, rather than built up from regional reality.
+Participant 4: Sees the real commitment as becoming a warehousing business that also does freight, and wants the strategy to state this more plainly than it does.
+Participant 1: Sees a single system giving visibility of all trailers and pallets as the precondition for the rest of the strategy.
+Participant 2: Describes the goal as retailers handing over their inventory problem without needing to know which acquired business they are dealing with.

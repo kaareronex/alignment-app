@@ -1,0 +1,96 @@
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=6862 in=93 out=143 cache_read=0 cache_write=3010
+
+--- Q1 (6866 ms, cache_read=0 cache_write=3010 in=93 out=143) dim=t-direction
+INTERVIEWER: Welcome, and thanks for making the time. This conversation is confidential, and only anonymised, role-tagged themes will be shared back with the team. To start in your own words: where do you see Nordvind heading over the next three years, and why does that direction make sense for the business?
+PARTICIPANT: I think we're heading toward being a supply-chain partner for mid-sized retailers rather than just a regional trucking firm, and I can see the logic. Our customers increasingly want warehousing and inventory visibility bundled with transport, and contract warehousing is where I've seen steady, sticky revenue over my twelve years here. My reservation is the digital tracking piece: I support it in principle, but I'd like to see it prove its value on our existing routes before we pour more money into it. Right now, with several regions still setting their own prices, I'm not sure we're ready to sell an integrated offer consistently.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2144 in=375 out=152 cache_read=3010 cache_write=0
+
+--- Q2 (2145 ms, cache_read=3010 cache_write=0 in=375 out=152) dim=t-priorities
+INTERVIEWER: That's a clear picture, and I notice you're backing contract warehousing more firmly than digital tracking, with the regional pricing question sitting underneath both. If you were setting the order of play for the next twelve months, what would you do first, and what would you deliberately pause or stop to make room for it?
+PARTICIPANT: If I set the order, the first thing I'd do is get pricing governance sorted across the regions, because I can't sell an integrated warehousing and transport offer while three managers are quoting from their own rate cards. I'd pair that with pushing contract warehousing into two or three existing retail accounts where we already have the volume, so we prove the sticky revenue before we scale. What I'd pause is the rollout of digital tracking beyond the pilot routes until it shows measurable value on the lanes we already run; I'd rather fund that once the pricing and warehousing foundations are stable than spread budget thin across all three growth engines at once.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=2916 in=669 out=152 cache_read=3010 cache_write=0
+
+--- Q3 (2918 ms, cache_read=3010 cache_write=0 in=669 out=152) dim=t-ways
+INTERVIEWER: That's a very concrete sequence, and it makes clear that you'd trade digital tracking speed for a stable pricing and warehousing base. Thinking about how decisions actually get made today, what makes something like pricing governance hard to settle across the regions, and who would need to agree for it to happen?
+PARTICIPANT (DELIBERATELY VAGUE): I guess it's fine. It depends, really, we'll see how it goes.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3193 in=788 out=288 cache_read=3010 cache_write=0
+
+--- Q4 (3193 ms, cache_read=3010 cache_write=0 in=788 out=288) dim=t-ways
+INTERVIEWER: That felt a bit general, and I'd rather get at the real picture than a polite one. It may also be a sensitive topic. Could you think of a recent time when a cross-regional decision, on pricing or anything else, got stuck or went sideways, and walk me through what happened?
+PARTICIPANT: Last quarter a mid-sized retailer asked us for a combined transport and warehousing quote covering two of our regions. The two regional managers each priced from their own rate cards, so our numbers differed by about fifteen percent for the same lane, and nobody had the authority to settle it. The bid sat for almost six weeks while it went back and forth between them and head office, and the customer eventually went with a competitor who could give one price. I'd rather not name anyone, but that's the kind of thing that keeps me from backing the integrated offer as firmly as I'd like.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=3120 in=1054 out=254 cache_read=3010 cache_write=0
+
+--- Q5 (3121 ms, cache_read=3010 cache_write=0 in=1054 out=254) dim=t-success
+INTERVIEWER: Thank you, that's a vivid example, and there's no need to name anyone. Losing a bid after six weeks of back-and-forth over a fifteen percent gap shows exactly what's at stake. Looking a year ahead, if the strategy is genuinely working, what concrete signs would you expect to see, in the business or from customers?
+PARTICIPANT: If the strategy is working, the first sign I'd look for is that a combined transport and warehousing quote comes back from one desk in a few days, with one rate card behind it, and nobody has to escalate it to head office. On the customer side, I'd expect to see two or three existing retail accounts renewing or expanding their contract warehousing volume, and asking about inventory visibility without us having to pitch it first. If digital tracking has earned its budget, I'd want to see it show up in fewer disputed deliveries and shorter invoice cycles on the pilot lanes, not just in a dashboard someone presents at a board meeting.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4380 in=1360 out=396 cache_read=3010 cache_write=0
+
+--- Q6 (4380 ms, cache_read=3010 cache_write=0 in=1360 out=396) dim=t-priorities
+INTERVIEWER: Those are very tangible markers, especially the quote coming back from one desk in a few days and the digital tracking showing up in fewer disputed deliveries rather than in a dashboard. You mentioned that nobody had the authority to settle the pricing gap. What do you think leadership is currently avoiding deciding, or trading off, that keeps that situation in place?
+PARTICIPANT: I think leadership is avoiding a clear decision on how much autonomy the acquired regions keep over their own pricing. Those regional managers came with their businesses and their customer relationships, and taking away their rate cards would mean upsetting people whose loyalty the deals depended on, so it's easier to leave the question open and escalate case by case. The cost is that the integrated offer we're selling depends on a single price, and that cost lands on the frontline when a bid stalls for six weeks.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4651 in=1629 out=376 cache_read=3010 cache_write=0
+
+--- Q7 (4652 ms, cache_read=3010 cache_write=0 in=1629 out=376) dim=t-priorities
+INTERVIEWER: That's a candid read, and it links the stalled bid directly to a decision that's being left open. Where do you think your peers on the leadership team see this differently from you, whether on regional pricing autonomy or on how fast to push digital tracking?
+PARTICIPANT: I'd guess some of my peers see the regional autonomy question as a retention issue first and a pricing issue second, so they'd be more cautious about pushing standardisation before the acquired managers feel secure. On digital tracking, I suspect the people who championed the investment would see my pilot-first stance as too slow, because they're measuring success by rollout and adoption rather than by disputed deliveries on the lanes we already run. I can't speak for them, though, so that's my read rather than something they've told me.
+[ai] interview turn model=claude-sonnet-5-5 latencyMs=4377 in=1864 out=419 cache_read=3010 cache_write=0
+
+--- Q8 (4378 ms, cache_read=3010 cache_write=0 in=1864 out=419) dim=t-ways
+INTERVIEWER: Thanks for flagging that as your read rather than fact. The split between retention and pricing, and between rollout and results, is useful to hear. Beyond pricing, how does your operations team work day to day with the commercial and digital tracking teams, and what most gets in the way of working together smoothly?
+
+=== SUMMARY ===
+{
+ "lang": "English",
+ "model": "(default)",
+ "turns": 8,
+ "latencyMs": {
+  "n": 8,
+  "min": 2144,
+  "p50": 4377,
+  "p95": 6862,
+  "max": 6862,
+  "mean": 3955
+ },
+ "latencyMsAfterFirst": {
+  "n": 7,
+  "min": 2144,
+  "p50": 3193,
+  "p95": 4651,
+  "max": 4651,
+  "mean": 3540
+ },
+ "retriesFired": 0,
+ "garbledTurns": 0,
+ "missingQuestion": 0,
+ "themesTouched": 4,
+ "cacheReadByTurn": [
+  0,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010,
+  3010
+ ],
+ "cacheWriteByTurn": [
+  3010,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inputByTurn": [
+  93,
+  375,
+  669,
+  788,
+  1054,
+  1360,
+  1629,
+  1864
+ ]
+}

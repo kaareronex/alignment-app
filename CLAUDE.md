@@ -14,21 +14,23 @@ aligned.
 - **Linting:** ESLint (`eslint-config-next`)
 - **Database:** Supabase (Postgres + RLS)
 - **Hosting:** Vercel (not yet deployed there — local dev only so far)
-- **AI:** an Azure APIM gateway exposing an OpenAI-compatible `/v1` surface
-  (not a direct OpenAI account and not Azure OpenAI Service's own API
-  shape), via the OpenAI SDK. `lib/ai/interview-model.ts` (model:
-  `gpt-5.6-terra`, balanced speed/cost for a latency-sensitive live
-  conversation) and `lib/ai/synthesis-model.ts` (model: `gpt-5.6-sol`, the
-  flagship tier - runs once per project, not once per exchange, so it can
-  afford the strongest reasoning) are the only two files that talk to the
-  provider directly; swapping providers again later means editing those two
-  files, not the callers. `lib/ai/openai-client.ts` holds the shared client
-  setup - the gateway authenticates via a plain `api-key` header rather than
-  the SDK's default `Authorization: Bearer`. **Migrated from direct
-  Anthropic** (previously `claude-sonnet-5` / `claude-opus-4-8`); the
-  pre-migration Anthropic implementations are kept, dormant and unimported,
-  as `lib/ai/interview-model.anthropic.ts` / `synthesis-model.anthropic.ts`
-  for rollback.
+- **AI:** the Anthropic API (own `ANTHROPIC_API_KEY`) via `@anthropic-ai/sdk`.
+  `lib/ai/interview-model.ts` (default model `claude-sonnet-5-5`, a
+  latency-sensitive live conversation) and `lib/ai/synthesis-model.ts`
+  (default `claude-opus-5-5`, runs once per project so it can afford the
+  strongest reasoning) are the only two files that make model calls;
+  `lib/ai/config.ts` (provider + model selection from env) and
+  `lib/ai/anthropic-client.ts` (client + call metadata) are the shared setup.
+  Only `lib/ai/` knows which provider is in use. Configuration:
+  `AI_PROVIDER` (`anthropic`, the default and only supported value),
+  `AI_INTERVIEW_MODEL`, `AI_SYNTHESIS_MODEL`; the two defaults in
+  `lib/ai/config.ts` are the only model IDs in the code. **History:** the app
+  ran on Anthropic, was moved to an Azure/OpenAI-compatible gateway (commit
+  `c47ec4a`), and was moved back to Anthropic on the maintainer's own account
+  in December 2026 because the gateway key was expiring. This was a port of
+  the *current* behaviour, not a restore of the old backups. The OpenAI path
+  and the `*.anthropic.ts` backups were deleted (see git history, e.g.
+  `git show 560d916:lib/ai/openai-client.ts`).
 
 ## Access model
 
@@ -102,9 +104,9 @@ itself.
   countdown when a time limit is set.
 - **AI-driven interview conversation** (`lib/ai/interview-model.ts` +
   `app/interview/actions.ts`): one question at a time, model decides
-  theme order and when to push back on a vague answer, via the OpenAI
-  Responses API's structured outputs (`client.responses.create` +
-  `zodTextFormat`) — never free-text parsing. The model's reply is split
+  theme order and when to push back on a vague answer, via the Anthropic
+  Messages API's structured outputs (`client.messages.create` +
+  `output_config.format` from `zodOutputFormat`) — never free-text parsing. The model's reply is split
   into a required `nextQuestion` (validated to actually look like a
   question, or be an explicit closing remark) plus an optional `leadIn`;
   every turn returns `{ message, leaderWantsToStop, dimensionAddressed }`
@@ -165,7 +167,7 @@ itself.
 ## Conventions
 
 - App Router under `app/`, TypeScript throughout, Tailwind utility styling.
-- Keep secrets (Supabase keys, the model provider's `OPENAI_API_KEY`,
+- Keep secrets (Supabase keys, the model provider's `ANTHROPIC_API_KEY`,
   admin session secret) in
   environment variables — never commit them. `.env*` is gitignored. See
   `README.md` for the full list of required env vars.
