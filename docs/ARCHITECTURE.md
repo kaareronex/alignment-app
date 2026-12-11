@@ -91,6 +91,19 @@ for every visitor, so RLS cannot key off a user. Instead:
 
 - RLS is enabled on every table and **anon has no policies and no grants** -
   anon can read or write nothing directly.
+- **Table privileges are explicit in the migrations**
+  (`20261211000000_explicit_table_grants.sql`), not inherited from Supabase's
+  "Grant API access to new tables automatically" project setting. The
+  migration revokes all privileges on every table and sequence in `public`
+  from `anon` and `authenticated` (including `TRUNCATE`, which bypasses RLS),
+  sets matching default privileges for future objects created by `postgres`,
+  and grants `select, insert, update, delete` to `service_role` - which
+  bypasses RLS but **not** table privileges, so the admin client needs them.
+  Function `EXECUTE` grants are separate and unchanged: `anon` can execute only
+  the two RPCs below. Leave the checkbox unchecked in new projects. Verified
+  with rolled-back role tests: every DML statement and `TRUNCATE` is rejected
+  (`42501`) for `anon` and `authenticated` on all six tables; `authenticated`
+  cannot call the RPCs; `service_role` has full DML on every table.
 - Participants' browsers need exactly two reads, exposed as
   `SECURITY DEFINER` Postgres functions (`set search_path = public`, `revoke
   all ... from public`, `grant execute ... to anon`), each **requiring a

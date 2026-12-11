@@ -64,6 +64,7 @@ so the build fails if you try).
    5. `20260824000000_leaders_completion_status.sql` - drops and recreates `get_leaders_for_project` with a `has_completed` column.
    6. `20260831000000_session_language.sql` - `sessions.language_code`.
    7. `20260916000000_project_access_token.sql` - `projects.access_token` (unique, backfilled), used by `/project/[accessToken]`.
+   8. `20261211000000_explicit_table_grants.sql` - makes table privileges explicit: revokes everything from `anon`/`authenticated` on all tables and sequences in `public`, and grants `select, insert, update, delete` to `service_role` (also as default privileges for future tables created by `postgres`). Function `EXECUTE` grants are untouched.
 
    Ways to apply them: paste each file into the Supabase **SQL editor** and run
    it, in order; or use the Supabase CLI (`supabase link` then
@@ -75,6 +76,15 @@ so the build fails if you try).
    Migration 7 uses `gen_random_bytes`, which comes from the `pgcrypto`
    extension. Supabase enables it by default; if you get "function does not
    exist", run `create extension if not exists pgcrypto;` first.
+   **"Grant API access to new tables automatically".** The project-creation
+   dialog has this checkbox. The schema does **not** depend on it: migration 8
+   sets every table privilege explicitly, in both directions (nothing for
+   `anon`/`authenticated`, full DML for `service_role`), whichever way the box
+   was set. **We recommend leaving it unchecked** in new projects, so a
+   fresh database never hands the API roles `TRUNCATE`, `REFERENCES` or
+   `TRIGGER` in the first place. Note that `service_role` bypasses RLS but not
+   table privileges, so without the explicit grants in migration 8 the app's
+   admin client would get "permission denied".
 4. **Realtime** needs no configuration: the lobby uses Broadcast on public
    channels (no table replication, no policies). Make sure Realtime is
    enabled for the project (it is by default).
